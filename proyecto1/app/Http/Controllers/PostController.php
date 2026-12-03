@@ -12,6 +12,8 @@ class PostController extends Controller
      */
     public function index()
     {
+        // return "Esto es el metodo index";
+        return view('posts.index');
         //
     }
 
