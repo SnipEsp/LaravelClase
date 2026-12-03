@@ -13,8 +13,9 @@ class PostController extends Controller
     public function index()
     {
         // return "Esto es el metodo index";
-        return view('posts.index');
-        //
+        $posts = Post::orderBy('id', 'desc')->paginate(5);
+        return view('posts.index', ['posts'=>$posts]);
+        //compact('posts')  Esto hace un array asociativo como arriba
     }
 
     /**
@@ -22,6 +23,7 @@ class PostController extends Controller
      */
     public function create()
     {
+        return view('posts.create');
         //
     }
 
@@ -30,6 +32,7 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
+$request->validate(self::rules());
         //
     }
 
@@ -63,5 +66,14 @@ class PostController extends Controller
     public function destroy(Post $post)
     {
         //
+    }
+
+    private static function rules(?int $id=null) : array {
+        return [
+            'titulo'=>['required', 'string', 'min:3', 'max:100', 'unique:posts,titulo,'.$id],
+            'contenido'=>['required', 'string', 'min:15', 'max:250']
+        ];
+
+        
     }
 }

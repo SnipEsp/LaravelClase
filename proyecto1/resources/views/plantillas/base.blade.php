@@ -19,7 +19,8 @@
 <body class="p-4 bg-blue-200">
     <h2 class="text-lg text-center text-gray-600 font-bold">@yield('cabecera')</h2>
 
-    <p>@yield('contenido')</p>
+    <main>@yield('contenido')</main>
+    @yield('alertas')
 </body>
 
 </html>
