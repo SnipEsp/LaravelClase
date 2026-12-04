@@ -18,9 +18,12 @@
 
 <body class="p-4 bg-blue-200">
     <h2 class="text-lg text-center text-gray-600 font-bold">@yield('cabecera')</h2>
-
-    <main>@yield('contenido')</main>
-    @yield('alertas')
+    <main class="p-2 w-3/4 mx-auto">
+        @yield('contenido')
+    </main>
+    <alertas>
+        @yield('alertas')
+    </alertas>
 </body>
 
 </html>
