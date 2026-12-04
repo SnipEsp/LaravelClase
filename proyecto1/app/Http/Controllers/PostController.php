@@ -14,8 +14,9 @@ class PostController extends Controller
     {
         // return "Esto es el metodo index";
         $posts = Post::orderBy('id', 'desc')->paginate(5);
-        return view('posts.index', ['posts'=>$posts]);
-        //compact('posts')  Esto hace un array asociativo como arriba
+
+        return view('posts.index', ['posts' => $posts]);
+        // compact('posts')  Esto hace un array asociativo como arriba
     }
 
     /**
@@ -32,8 +33,11 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
-$request->validate(self::rules());
-        //
+        $request->validate(self::rules());
+        // Si pasamos las validaciones correctamente, guardamos
+        Post::create($request->all());
+
+        return redirect()->route('posts.index')->with('mensaje', 'Post Guardado');
     }
 
     /**
@@ -49,6 +53,7 @@ $request->validate(self::rules());
      */
     public function edit(Post $post)
     {
+        return view('posts.editar', compact('post'));
         //
     }
 
@@ -57,6 +62,11 @@ $request->validate(self::rules());
      */
     public function update(Request $request, Post $post)
     {
+        $request->validate(self::rules($post->id));
+        $post->update($request->all());
+
+        return redirect()->route('posts.index')->with('mensaje', 'Post Editado');
+
         //
     }
 
@@ -65,15 +75,18 @@ $request->validate(self::rules());
      */
     public function destroy(Post $post)
     {
+        $post->delete();
+
+        return redirect()->route('posts.index')->with('mensaje', 'Post Borrado');
         //
     }
 
-    private static function rules(?int $id=null) : array {
+    private static function rules(?int $id = null): array
+    {
         return [
-            'titulo'=>['required', 'string', 'min:3', 'max:100', 'unique:posts,titulo,'.$id],
-            'contenido'=>['required', 'string', 'min:15', 'max:250']
+            'titulo' => ['required', 'string', 'min:3', 'max:100', 'unique:posts,titulo,'.$id],
+            'contenido' => ['required', 'string', 'min:15', 'max:250'],
         ];
 
-        
     }
 }

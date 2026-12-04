@@ -32,9 +32,15 @@
                     <td class="px-4 py-2">{{ $item->created_at->format('d/m/Y h:i:s') }}</td>
                     <td class="px-4 py-2">{{ $item->updated_at->format('d/m/Y h:i:s') }}</td>
                     <td class="px-4 py-2 text-center">
-                        <a href="#" class="text-yellow-500 hover:text-yellow-600"><i
-                                class="fa-solid fa-pen-to-square"></i></a>
-                        <a href="#" class="ml-3 text-red-500 hover:text-red-600"><i class="fa-solid fa-trash"></i></a>
+                        <form action="{{ route('posts.destroy', $item) }}" method="POST">
+                            @csrf <!-- Esto se pone para evitar este tipo de ataque, por seguridad -->
+                            @method('DELETE')
+                            <!-- Esto es porque destroy() espera un metodo delete, se puede ver con php artisan r:l -->
+                            <a href="{{ route('posts.edit', $item) }}" class="text-yellow-500 hover:text-yellow-600"><i
+                                    class="fa-solid fa-pen-to-square"></i></a>
+                            <button type="submit" class="ml-3 text-red-500 hover:text-red-600"><i
+                                    class="fa-solid fa-trash"></i></button>
+                        </form>
                     </td>
                 </tr>
             @endforeach

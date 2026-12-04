@@ -10,19 +10,16 @@
         @csrf
         <div class="mb-4">
             <label for="titulo" class="mb-1 block font-semibold text-gray-700">Título</label>
-            <input type="text" id="titulo" name="titulo" placeholder="Título del post"
+            <input type="text" id="titulo" name="titulo" placeholder="Título del post" value="{{ @old('titulo') }}"
                 class="w-full rounded border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none">
-            @error('titulo')
-                <p class="text-red-600 italic text-sm mt-1">{{ $message }}</p>
-            @enderror
+            <!-- ponemos @ old('titulo') para que se acuerde de lo que teniamos escrito y que si fallamos la validacion no se pierda-->
+            <x-error nomError="titulo" />
         </div>
         <div class="mb-6">
             <label for="contenido" class="mb-1 block font-semibold text-gray-700">Contenido</label>
             <textarea id="contenido" name="contenido" rows="5" placeholder="Escribe el contenido..."
-                class="w-full rounded border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"></textarea>
-            @error('contenido')
-                <p class="text-red-600 italic text-sm mt-1">{{ $message }}</p>
-            @enderror
+                class="w-full rounded border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none">{{ @old('contenido') }}</textarea>
+            <x-error nomError="contenido" />
         </div>
 
 
