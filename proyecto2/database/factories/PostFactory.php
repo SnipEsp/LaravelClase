@@ -28,6 +28,7 @@ class PostFactory extends Factory
             // Este es el comando: php artisan storage:link
             // Lo que hace esto es que se cree una carpeta storage que es una carpeta que enlaza con el public de storage
             'imagen'=>'/imagenes/'.basename($miImagen->image(storage_path('app/public/imagenes')))
+            // El Faker de imagenes de Laravel no funciona, por lo que usamos una librería externa, ImageFaker de Alirezasedghiz
             // Esto ultimo guarda la imagen en /imagenes/nombreImagen , lo que hace es coger la direccion completa y 
             // de esta nos devuelve el nombre
             
