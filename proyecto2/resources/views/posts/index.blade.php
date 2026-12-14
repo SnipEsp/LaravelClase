@@ -8,7 +8,7 @@
 @section('contenido')
     {{-- Botón crear: aquí iría la ruta, href="{{ route('posts.create') }}" --}}
     <div class="mb-4">
-        <a href="{{route('posts.create' )}}"
+        <a href="{{ route('posts.create') }}"
             class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-4 py-2 rounded-lg shadow">
             <i class="fa-solid fa-plus"></i> Crear
         </a>
@@ -22,7 +22,8 @@
             {{-- Card (un ejemplo, es lo que se repite por cada post) --}}
             <div @class([
                 'bg-white rounded-xl shadow-md overflow-hidden flex flex-col',
-                'md:col-span-2' => $loop->first, "hover:scale-[1.02] hover:shadow-x1 transition-all duration-300 ease-in-out"
+                'md:col-span-2' => $loop->first,
+                'hover:scale-[1.02] hover:shadow-xl transition-all duration-300 ease-in-out',
             ])>
 
                 {{-- Imagen del post: src con asset('storage' . $post->imagen) --}}
@@ -35,18 +36,22 @@
 
                         {{-- Estado --}}
                         {{-- Aquí iría un @if / operador ternario para cambiar las clases de color y el texto --}}
-                        <span @class([
-                            'shrink-0 text-xs font-semibold px-2 py-1 rounded-full',
-                            'bg-green-100 text-green-700' => $item->estado == 'Publicado',
-                            "bg-red-100
-                                                    text-red-700" => $item->estado == 'Borrador',
-                        ])>
-                            {{ $item->estado }}
-                        </span>
+                        <form action="{{ route('posts.estado', $item) }}" method="POST" class="shrink-0">
+                            @csrf
+                            {{-- He convertido el span en unboton para cambiar entre uno y otro directamente --}}
+                            @method('PATCH')
+                            <button type="submit" @class([
+                                'text-xs font-semibold px-2 py-1 rounded-full cursor-pointer',
+                                'bg-green-100 text-green-700' => $item->estado == 'Publicado',
+                                'bg-red-100 text-red-700' => $item->estado == 'Borrador',
+                            ])>
+                                {{ $item->estado }}
+                            </button>
+                        </form>
                     </div>
 
                     {{-- Contenido del post --}}
-                    <p class="text-gray-600 text-sm grow">Contenido del post.</p>
+                    <p class="text-gray-600 text-sm grow">{{ $item->contenido }}</p>
 
                     <div class="mt-3 text-xs text-gray-500 space-y-1">
                         {{-- Fecha de creación (created_at) --}}
@@ -57,15 +62,17 @@
 
                     <div class="mt-4 flex gap-2">
                         {{-- Botón editar: href con la ruta posts.edit del post --}}
-                        <a href="#"
+                        <a href="{{ route('posts.edit', $item) }}"
                             class="flex-1 text-center bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-3 py-2 rounded-lg">
                             <i class="fa-solid fa-pen-to-square"></i> Editar
                         </a>
 
                         {{-- Botón borrar: formulario con action a posts.destroy, method POST,
                          y dentro @csrf y @method('DELETE') --}}
-                        <form action="#" method="POST" class="flex-1">
-                            <button type="submit"
+                        <form action="{{ route('posts.destroy', $item) }}" method="POST" class="flex-1">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" onclick="return confirm('¿Borrar definitivamente el post?')"
                                 class="w-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-3 py-2 rounded-lg cursor-pointer">
                                 <i class="fa-solid fa-trash"></i> Borrar
                             </button>
@@ -78,4 +85,8 @@
     </div>
     <div class="mt-1">{{ $posts->links() }}</div>
     {{-- Paginación: aquí iría {{ $posts->links() }} --}}
+@endsection
+{{-- Aquí mostramos los mensajes de la sesion de mensajeria con el componente mensaje --}}
+@section('alertas')
+    <x-mensaje />
 @endsection

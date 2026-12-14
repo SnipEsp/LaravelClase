@@ -10,6 +10,8 @@ Route::get('/', function () {
 
 });
     Route::resource('posts', PostController::class);
+    // Aquí he añadido la ruta del metodo cambiarEstado y le he puesto de nombre de ruta posts.estado
+    Route::patch('posts1/{post}', [PostController::class, 'cambiarEstado'])->name('posts.estado');
 
     // Y para el 7º nos vamos a hacer las plantillas e index.blade.php
 

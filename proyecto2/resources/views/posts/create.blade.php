@@ -17,7 +17,7 @@
                     <i class="fa-solid fa-heading"></i> Título
                 </label>
                 {{-- value="{{ old('titulo') }}" para recuperar lo escrito si falla la validación --}}
-                <input type="text" id="titulo" name="titulo"
+                <input type="text" id="titulo" name="titulo" value="{{ @old('titulo') }}"
                     class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 {{-- Mensaje de error de validación: @error('titulo') ... @enderror --}}
                 <x-error error="titulo" />
@@ -30,7 +30,7 @@
                 </label>
                 {{-- El old('contenido') va entre las etiquetas del textarea --}}
                 <textarea id="contenido" name="contenido" rows="5"
-                    class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">{{ @old('contenido') }}</textarea>
                 {{-- Mensaje de error de validación: @error('contenido') ... @enderror --}}
                 <x-error error="contenido" />
             </div>
@@ -43,12 +43,14 @@
                 <div class="flex gap-6">
                     <label class="inline-flex items-center gap-2 text-gray-700">
                         {{-- Aquí iría el checked según old('estado') --}}
-                        <input type="radio" name="estado" value="Publicado" class="accent-green-600">
+                        <input type="radio" name="estado" value="Publicado" class="accent-green-600"
+                            @checked(@old('estado') == 'Publicado')>
                         Publicado
                     </label>
                     <label class="inline-flex items-center gap-2 text-gray-700">
                         {{-- Borrador es el valor por defecto de la BD, podría ir checked --}}
-                        <input type="radio" name="estado" value="Borrador" class="accent-yellow-500">
+                        <input type="radio" name="estado" value="Borrador" class="accent-yellow-500"
+                            @checked(@old('estado') == 'Borrador')>
                         Borrador
                     </label>
                 </div>
@@ -63,8 +65,9 @@
                 <label for="idimagen"
                     class="text-white bg-black rounded-lg p-2 font-semibold absolute bottom-2 right-2 fa-upload">SUBIR</label>
                 <img src="" class="w-full h-full object-cover" id="preview" alt="" />
-
             </div>
+            <x-error error="imagen" />
+
 
             {{-- Botones --}}
             <div class="flex gap-2 pt-2">
